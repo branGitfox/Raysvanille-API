@@ -164,7 +164,7 @@ def decrement_stock(product_id:uuid.UUID, db:Session=Depends(database.get_db)):
     product = query.first()
     if not product:
         raise HTTPException(status_code = status.HTTP_404_NOT_FOUND,detail="Impossible de trouver le produit")
-    query.update({"stock": product.stock - 1}, synchonize_session=False)
+    query.update({"stock": product.stock - 1}, synchronize_session=False)
     db.commit()
 
 
