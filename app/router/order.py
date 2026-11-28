@@ -30,7 +30,7 @@ async def create_orders(content: schemas.OrderCreation, background_tasks: Backgr
             db.add(new_customer)
             db.commit()
             user = db.query(models.Customer).filter(models.Customer.email == content.email).first()
-
+            await send_queued_mail("welcome", new_customer.email, user.client_name, background_tasks)
     order_count = db.query(models.Orders).count()
     code = f"#RV-{(order_count + 1):07d}"
     new_orders = models.Orders(phone=content.phone, customer_name=content.customer_name, city = content.city, code = code, localisation=content.localisation, total_purchase=content.total_purchase, status="pending", customer_id=user.id, description=content.description)
@@ -51,7 +51,7 @@ async def create_orders(content: schemas.OrderCreation, background_tasks: Backgr
     items=items,
     total=content.total_purchase,
     cta_url=f"http://57.128.67.164/account/orders",
-    links=[("Contactez-nous", "http://57.128.67.164/#contact")],)
+    links=[("Contactez-nous", "http://57.128.67.164/#contact")])
     return {"message": "commande envoyée", "code": new_orders.code}
 
 
