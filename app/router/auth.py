@@ -8,7 +8,7 @@ from app.auth import Oauth
 from app.database.models import models
 from app.database.schemas import schemas
 
-router = APIRouter(tags=['Authentification'])
+router = APIRouter(tags=['Authentifications'])
 
 
 @router.post('/login', status_code=status.HTTP_202_ACCEPTED)

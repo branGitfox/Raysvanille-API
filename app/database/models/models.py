@@ -97,7 +97,7 @@ class Product(Base):
 class Tag(Base):
         __tablename__ = "tags"
         id = Column(Integer, primary_key=True, nullable=False)
-        tag_name = Column(String(50), nullable=False)
+        tag_name = Column(String(100), nullable=False)
         quantity = Column(Integer, nullable=False)
         product_id = Column(UUID(as_uuid=True), ForeignKey('products.id', ondelete="CASCADE"))
         product = relationship('Product', back_populates='tags')
