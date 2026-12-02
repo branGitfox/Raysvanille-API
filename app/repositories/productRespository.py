@@ -1,3 +1,5 @@
+import uuid
+
 from sqlalchemy.orm import Session
 
 from app.database import database
@@ -59,7 +61,7 @@ class ProductRepository:
 
 
     # pour supprimer un produit par son id
-    def delete_product(product_id:int, db:Session):
+    def delete_product(product_id: uuid.UUID, db:Session):
         db.query(models.Product).filter(models.Product.id == product_id).delete(synchronize_session=False)
         db.commit()
 

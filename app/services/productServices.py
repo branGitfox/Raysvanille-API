@@ -93,7 +93,7 @@ class ProductServices:
 
     # Suppression d'un produit
     @staticmethod
-    def delete_product(product_id:int, db:Session):
+    def delete_product(product_id:uuid.UUID, db:Session):
         find_product = ProductServices.find_product_by_id(product_id, db)
-        utils.remove_pictures(find_product.image_url)
+        # utils.remove_pictures(find_product.image_url)
         ProductRepository.delete_product(product_id, db)
