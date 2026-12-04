@@ -513,13 +513,14 @@ class OrderItemCreation(BaseModel):
     item_name:str
     quantity:int
     tag:Optional[str]
+    product_id:uuid.UUID
 
 
 class OrderItemView(BaseModel):
-
     item_name:str
     quantity:int
     tag:Optional[str]
+
 
 # commandes
 class OrderCreation(BaseModel):
@@ -551,3 +552,21 @@ class OrderView(BaseModel):
 
 class StatusUpdate(BaseModel):
     status:str
+
+class Type(BaseModel):
+    id:uuid.UUID
+    type_name:str
+    price:int
+    stock:int
+    description:str
+    image_url:str
+    created_at:datetime
+
+class Artisanat(BaseModel):
+    id : uuid.UUID
+    art_name:str
+    description:str
+    image_url:str
+    status:bool
+    types: List[Type|None]
+    created_at:datetime

@@ -179,4 +179,5 @@ def add_stock(product_id:uuid.UUID, stock: schemas.Stock, db:Session=Depends(dat
     return {"message":"stock ajouté"}
 
 
+# RECUPERER LE NOMBRE DE PRODUITS
 

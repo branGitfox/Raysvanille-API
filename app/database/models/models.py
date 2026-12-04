@@ -1,3 +1,6 @@
+import uuid
+
+from alembic.autogenerate.compare import server_defaults
 from sqlalchemy import Column, Integer, String, TIMESTAMP, text, Boolean, ForeignKey, Text, Numeric, UUID,Enum as SQLEnum, values
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import relationship, Relationship
@@ -162,9 +165,25 @@ class OrderItem(Base):
     order = relationship("Orders", back_populates = "items")
 
 
+class Artisanat(Base):
+    __tablename__ = "artisanats"
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4, nullable=False)
+    art_name = Column(String(150), nullable=False)
+    description =  Column(Text, nullable=True)
+    image_url = Column(Text, nullable=False)
+    status = Column(Boolean, nullable=False, server_default="true")
+    types = relationship('ArtisanatType', back_populates="artisanat")
+    created_at = Column(TIMESTAMP(timezone=True), nullable=False, server_default=text("now()"))
 
 
-
-
-
-
+class ArtisanatType(Base):
+    __tablename__ = "artisanat_types"
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4, nullable=False)
+    type_name = Column(String(150), nullable=False)
+    price = Column(Integer, nullable=False)
+    stock = Column(Integer, default=0, nullable=False)
+    description = Column(Text, nullable = True)
+    artisanat = relationship('Artisanat', back_populates="types")
+    artisanat_id = Column(UUID(as_uuid=True), ForeignKey('artisanats.id', ondelete="CASCADE"))
+    image_url = Column(Text, nullable=False)
+    created_at = Column(TIMESTAMP(timezone=True), nullable=False, server_default=text("now()"))

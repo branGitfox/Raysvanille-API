@@ -6,7 +6,7 @@ from starlette.staticfiles import StaticFiles
 from .database import database
 from .database.models import models
 from .router import user, role_page, auth, customer, shop, category, genre, size, color, product, supplier, portfolio, \
-    tag, content, order
+    tag, content, order, artisanat
 
 import os
 # config = SecurityConfig(
@@ -41,7 +41,7 @@ os.makedirs('uploads/products',exist_ok=True)
 models.Base.metadata.create_all(bind=database.engine)
 
 app.mount('/app/uploads/products', StaticFiles(directory="app/uploads/products"), name="uploads/products")
-app.mount('/app/uploads/products', StaticFiles(directory="app/uploads/products"), name="uploads/products")
+app.mount('/app/uploads/artisanats', StaticFiles(directory="app/uploads/artisanats"), name="uploads/artisanats")
 app.include_router(user.router)
 app.include_router(role_page.router)
 app.include_router(auth.router)
@@ -56,6 +56,7 @@ app.include_router(supplier.router)
 app.include_router(portfolio.router)
 app.include_router(content.router)
 app.include_router(order.router)
+app.include_router(artisanat.router)
 
 # app.include_router(depense.router)
 from app.utils.utils import  send_test_email
