@@ -513,7 +513,7 @@ class OrderItemCreation(BaseModel):
     item_name:str
     quantity:int
     tag:Optional[str]
-    product_id:uuid.UUID
+
 
 
 class OrderItemView(BaseModel):
@@ -524,6 +524,7 @@ class OrderItemView(BaseModel):
 
 # commandes
 class OrderCreation(BaseModel):
+
     customer_name:str
     city:str
     description:str

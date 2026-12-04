@@ -46,18 +46,20 @@ async def create_orders(content: schemas.OrderCreation, background_tasks: Backgr
         db.add(new_order_item)
         db.commit()
         db.refresh(new_order_item)
-        query = db.query(models.Product).filter(models.Product.id == item.product_id)
+        query = db.query(models.Product).filter(models.Product.id == item.item_id)
         is_vanilla = query.first()
         if is_vanilla:
             query.update({"stock": is_vanilla.stock - new_order_item.quantity}, synchronize_session=False)
-        query_2 = db.query(models.Artisanat).filter(models.Artisanat.id == item.product_id)
-        is_artisanat = query.first()
+            db.commit()
+        query_2 = db.query(models.ArtisanatType).filter(models.ArtisanatType.id == item.item_id)
+        is_artisanat = query_2.first()
+        print(is_artisanat)
         if is_artisanat:
             query_2.update({"stock": is_artisanat.stock - new_order_item.quantity}, synchronize_session=False)
-        db.commit()
-        if not is_vanilla and not is_vanilla:
+            db.commit()
+        if not is_vanilla and not is_artisanat:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Produit introuvable")
-    # je dois envoyer un mali ici, je dois encor pesonnaliser le template ici
+
 
     await send_queued_mail(    "order_received", content.email, content.customer_name, background_tasks,
     order_id=new_orders.code,
