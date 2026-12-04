@@ -41,7 +41,7 @@ os.makedirs('uploads/products',exist_ok=True)
 models.Base.metadata.create_all(bind=database.engine)
 
 app.mount('/app/uploads/products', StaticFiles(directory="app/uploads/products"), name="uploads/products")
-app.mount('/app/uploads/artisanats', StaticFiles(directory="app/uploads/artisanats"), name="uploads/artisanats")
+# app.mount('/app/uploads/artisanats', StaticFiles(directory="app/uploads/artisanats"), name="uploads/artisanats")
 app.include_router(user.router)
 app.include_router(role_page.router)
 app.include_router(auth.router)
